@@ -18,6 +18,11 @@
 - `bolinho-de-chuva/` — só redireciona para **solverone.com.br/kids/**. O Bolinho de Chuva (estante e todos os jogos)
   mudou para o repositório **kids** em 02/Nov/2026; mexa nele lá. O `sw.js` desta pasta desliga o service worker antigo.
 - `tv/` — atalhos curtos para digitar na TV (`solverone.com.br/tv/...`), que levam aos jogos em `/kids/`.
+- `investify-me/` — só encaminha para o endereço oficial do MoneyTRIO, **https://moneytrio.solverone.com.br/**, mantendo
+  `?query` e `#hash` (11/Dez/2026; sem JavaScript encaminha só para a página inicial). Existe porque o repositório `investify-me` vai se chamar `moneytrio` e o GitHub Pages
+  não encaminha o endereço antigo; enquanto existir um repositório `investify-me` publicando site, o GitHub serve o dele e
+  esta página não é usada. Não tem `sw.js` de propósito: desligar o service worker antigo do MoneyTRIO é decisão da
+  conversa do MoneyTRIO (pedir pela Ponte). Teste: `node teste/investify-me.js`.
 
 ## AssistONE: quem cuida (decisão do dono, 26/Nov/2026)
 
