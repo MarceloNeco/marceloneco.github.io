@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>MoneyTRIO</title>
+  <script>
+    /* The MoneyTRIO lives at its own address, https://moneytrio.solverone.com.br/ (since 26/Nov/2026), and its
+       repository is being renamed from investify-me to moneytrio. GitHub Pages does not forward the old project
+       address, so this page keeps solverone.com.br/investify-me/ alive for whoever saved or installed it:
+       it goes to the official address keeping ?query and #hash.
+       replace = this page stays out of the history (Back does not land here).
+       Without JavaScript the <noscript> line below still forwards, to the front page only (?query and #hash are lost).
+       While a repository called investify-me still publishes a site, GitHub serves that one and this page is not used. */
+    location.replace('https://moneytrio.solverone.com.br/' + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://moneytrio.solverone.com.br/"></noscript>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 1rem;
+           padding: 1rem; text-align: center; font: 1.125rem/1.5 system-ui, sans-serif;
+           background: #0f1115; color: #e8eaed; }
+    a { color: #8ab4f8; }
+  </style>
+</head>
+<body>
+  <p>O MoneyTRIO mudou de endereço.<br><span lang="en">MoneyTRIO has moved.</span></p>
+  <p><a id="link" href="https://moneytrio.solverone.com.br/">Abrir o MoneyTRIO · <span lang="en">Open MoneyTRIO</span></a></p>
+  <script>
+    document.getElementById('link').href = 'https://moneytrio.solverone.com.br/' + location.search + location.hash;
+  </script>
+</body>
+</html>
