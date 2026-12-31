@@ -26,6 +26,16 @@ aparelho. A regra (`Content-Security-Policy`) manda o navegador rodar só os pro
   links e os textos aparecem e o navegador não bloqueia nada.
 - CA-4: Dado o app em manutenção pelo RootifyONE, quando abre, então a tela de manutenção aparece como antes.
 
+## A regra, por inteiro
+
+`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self'
+https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`
+
+## Limite conhecido
+
+"Do próprio site" inclui os programas dos outros apps publicados em `solverone.com.br`. A regra segura programa vindo de fora ou
+escrito na página, não um arquivo já publicado por outro app no mesmo endereço.
+
 ## Fora desta versão
 
 As páginas pequenas de encaminhamento (`tv/`, `investify-me/`, `bolinho-de-chuva/`, `rootify-one/`); proteção contra moldura de

@@ -15,6 +15,17 @@ const APPS = [
   ['OmniLifeONE', 'https://marceloneco.github.io/omnilife-one/'], ['RadarONE', 'https://solverone.com.br/radar-one/'],
   ['Bolinho de Chuva', 'https://solverone.com.br/kids/'], ['Cifras e Acordes', 'https://marceloneco.github.io/cifras-violao/']
 ];
+/* A regra inteira, igual à da ficha: qualquer liberação a mais reprova. Mudou de propósito? Mude a ficha e aqui. */
+const REGRA = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const TEXTOS = {
+  pt: ['Finanças pessoais: BudgetONE, InvestifyONE e TaxONE', 'Treino, corrida e dieta, com metas e evolução', 'Casa e família num lugar só: compras, agenda e saúde',
+    'Acompanhamento político: indicadores, mandatos e eleições', 'Brincadeiras para criança e família: histórias, dança e jogos de movimento na TV', 'Cifras, troca de tom e dicionário de acordes',
+    'Portal de Projetos', 'Clique em uma ilustração para abrir o app', 'Toque em um app para abrir', 'Conecte-se comigo no'],
+  en: ['Personal finance: BudgetONE, InvestifyONE and TaxONE', 'Training, running and diet, with goals and progress', 'Home and family in one place: shopping, calendar and health',
+    'Political monitoring: indicators, terms and elections', 'Family games: stories, dance and motion games on the TV', 'Chord sheets, key changes and a chord dictionary',
+    'Project Portal', 'Click an illustration to open its app', 'Tap an app to open it', 'Connect with me on']
+};
+const RODAPE = ['https://www.toptal.com/product-managers/resume/marcelo-freitas#4L3o7r', 'https://www.linkedin.com/in/marcelodepaulafreitas1979/', 'https://rootify-one.pages.dev/'];
 (async () => {
   await new Promise(r => servidor.listen(0, r));
   const BASE = 'http://localhost:' + servidor.address().port;
@@ -38,13 +49,14 @@ const APPS = [
   }
   const retrato = (page) => page.evaluate(() => [...document.querySelectorAll('#apps a.app')].map(a => [a.querySelector('.nm').textContent, a.href, a.target, a.rel]));
 
+  const textos = (page) => page.evaluate(() => [...document.querySelectorAll('#apps .desc')].map(e => e.textContent)
+    .concat(['title', 'hintStage', 'hintList', 'connect'].map(k => (document.querySelector('[data-i18n="' + k + '"]') || {}).textContent)));
+
   /* CA-1 */
   const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
-  const regra = Object.fromEntries((m ? m[1] : '').split(';').map(s => s.trim().split(/\s+/)).filter(a => a[0]).map(a => [a[0], a.slice(1).join(' ')]));
   ok(!!m, 'CA-1: a página declara a regra');
-  ok(regra['script-src'] === "'self'", 'CA-1: programas só do próprio site (veio: ' + regra['script-src'] + ')');
-  ok(regra['default-src'] === "'self'" && regra['object-src'] === "'none'" && regra['base-uri'] === "'none'" && regra['form-action'] === "'none'", 'CA-1: o resto fechado por padrão');
+  ok(!!m && m[1] === REGRA, 'CA-1: a regra é exatamente a da ficha, sem liberar nada a mais');
   ok(!!m && html.indexOf(m[0]) < html.search(/<(link|script|style)\b/), 'CA-1: a regra vem antes de qualquer arquivo');
 
   /* CA-3 no celular e no computador */
@@ -52,7 +64,10 @@ const APPS = [
     const { ctx, page, erros } = await abrir(vp, movel, { recursos: { 'portal.toptal-badge': { ligado: true } } });
     const r = await retrato(page);
     ok(JSON.stringify(r) === JSON.stringify(APPS.map(a => [a[0], a[1], '_blank', 'noopener'])), 'CA-3: os 6 apps com nome e link certos no ' + nome);
+    ok(JSON.stringify(await textos(page)) === JSON.stringify(TEXTOS.pt), 'CA-3: descrições e textos em português no ' + nome);
+    ok(JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter(a => !a.closest('#apps') && !a.closest('noscript')).map(a => a.href))) === JSON.stringify(RODAPE), 'CA-3: links do rodapé certos no ' + nome);
     await page.click('.lang button[data-lang="en"]');
+    ok(JSON.stringify(await textos(page)) === JSON.stringify(TEXTOS.en), 'CA-3: descrições e textos em inglês no ' + nome);
     const en = await page.evaluate(() => [document.documentElement.lang, document.title, document.querySelectorAll('#apps .nm')[4].textContent]);
     ok(en.join('|') === 'en|Marcelo Freitas | Project Portal|Rain Dumpling', 'CA-3: trocar para inglês muda os textos no ' + nome);
     await page.click('.lang button[data-lang="pt"]');

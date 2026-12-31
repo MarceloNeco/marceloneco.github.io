@@ -1,6 +1,6 @@
 # marceloneco.github.io — Portal de Projetos (solverone.com.br)
 
-Site estático do Portal da SolverONE: `index.html` + `fundo.jpg`. Publicado pelo GitHub Pages em `https://solverone.com.br/`.
+Site estático do Portal da SolverONE: `index.html` + `portal.js` (a lista de apps) + `fundo.jpg`. Publicado pelo GitHub Pages em `https://solverone.com.br/`.
 
 ## Selo "Top 3% Talent · Vetted by Toptal" (v2.7, 13/Nov/2026)
 
