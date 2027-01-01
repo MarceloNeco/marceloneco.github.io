@@ -1,7 +1,7 @@
 {
   "formato": 1,
   "app": "portal",
-  "versao": "2.7",
+  "versao": "2.8",
   "recursos": [
     { "id": "portal.toptal-badge", "padrao": false,
       "pt": "Selo Toptal (Top 3% Talent) no rodapé",
