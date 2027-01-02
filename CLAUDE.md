@@ -18,7 +18,7 @@
 - `bolinho-de-chuva/` — só redireciona para **solverone.com.br/kids/**. O Bolinho de Chuva (estante e todos os jogos)
   mudou para o repositório **kids** em 02/Nov/2026; mexa nele lá. O `sw.js` desta pasta desliga o service worker antigo.
 - `tv/` — atalhos curtos para digitar na TV (`solverone.com.br/tv/...`), que levam aos jogos em `/kids/`.
-  `tv/teste/` leva aos testes da CamTV na TV (`FeatureTesting/camtv-tv/`, 02/Jan/2027). Teste: `node teste/tv-teste.js`.
+  `tv/teste/` e `t/` (o mais curto de digitar) levam aos testes da CamTV na TV (`FeatureTesting/camtv-tv/`, 02/Jan/2027). Teste: `node teste/tv-teste.js`.
 - `investify-me/` — só encaminha para o endereço oficial do MoneyTRIO, **https://moneytrio.solverone.com.br/**, mantendo
   `?query` e `#hash` (11/Dez/2026; sem JavaScript encaminha só para a página inicial). Existe porque o repositório `investify-me` vai se chamar `moneytrio` e o GitHub Pages
   não encaminha o endereço antigo; enquanto existir um repositório `investify-me` publicando site, o GitHub serve o dele e
