@@ -19,6 +19,8 @@ const server = http.createServer((req, res) => {
     check(p.url() === TARGET, 'tv/teste/ lands on ' + TARGET + ' (got ' + p.url() + ')');
     p = await ctx.newPage(); await p.goto(BASE + '/tv/teste/?a=1#B'); await p.waitForURL(u => String(u).startsWith('https://'), { timeout: 5000 }).catch(() => {});
     check(p.url() === TARGET + '?a=1#B', 'query and hash are kept');
+    p = await ctx.newPage(); await p.goto(BASE + '/t/'); await p.waitForURL(u => String(u).startsWith('https://'), { timeout: 5000 }).catch(() => {});
+    check(p.url() === TARGET, 'the shortest address, t/, lands on the same place (got ' + p.url() + ')');
     const nojs = await browser.newContext({ javaScriptEnabled: false }); p = await nojs.newPage(); await p.goto(BASE + '/tv/teste/');
     check(await p.locator('a[href="' + TARGET + '"]').count() === 1, 'without JavaScript there is a link to the target');
   } finally { await browser.close(); server.close(); }
